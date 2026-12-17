@@ -88,6 +88,12 @@ export default function Assignment() {
         <code>Score</code> üks väärtustest −1, 0, +1. Kompaktne seis{' '}
         <code>XOXOOX---,X</code> sisaldab ka käigukorda.
       </p>
+      <p>
+        Stringi esimesed üheksa märki tähistavad lauda ridade kaupa vasakult
+        paremale. X ja O tähistavad mängijate märke, <code>-</code> tühja
+        ruutu ning koma järel olev X või O näitab, kumma mängija kord on.
+        Näites <code>XOXOOX---,X</code> on alumine rida tühi ja käib X.
+      </p>
       <pre>{`Ruutude numbrid     Massiivi indeksid
 1 2 3              0 1 2
 4 5 6              3 4 5
@@ -120,6 +126,11 @@ player = 'X'`}</pre>
       </p>
 
       <h2>3. Seisuhinnang ja Minimax</h2>
+      <p>
+        Mäng on nullsummamäng: ühe mängija võit on teise kaotus. Võitja saab
+        +1 ja kaotaja −1 punkti; viigi korral saavad mõlemad 0 punkti.
+        Mängijate skooride summa on seega alati 0.
+      </p>
       <p>Arvuti on MAX ja vastane MIN. Hinnang on alati arvuti vaatenurgast:</p>
       <ul>
         <li>
@@ -317,6 +328,25 @@ player = 'X'`}</pre>
         <strong> 549 945 serva</strong> ja <strong>255 168 lõppharu</strong>.
         Unikaalseid laua ja käigukorra paare on <strong>5 478</strong>; pöördeid
         ja peegeldusi ei ühendata.
+      </p>
+      <h3>Terminalis mõõdetud tulemus</h3>
+      <p>
+        Käsuga <code>npm run benchmark</code> tehtud mõõtmisel läbiti kogu puu
+        ligikaudu <strong>0,243 sekundiga</strong>. Selle põhjal on
+        hinnanguline kiirus <strong>135 886 656 käiku minutis</strong>.
+        Need on puu servade läbimised, mitte unikaalsed seisud ega ette
+        vaadatud käikude sügavus. Tühjast lauast uuritakse kõiki jätke kuni
+        mängu lõpuni, maksimaalselt üheksa käiku ette.
+      </p>
+      <pre>{`Sõlmi koos juurega: 549 946
+Uuritud käike / servi: 549 945
+Lõppharusid: 255 168
+Unikaalseid seise: 5 478
+Aeg: 242,825167 ms
+Hinnanguline käikude arv minutis: 135 886 656`}</pre>
+      <p>
+        See on üks terminalis tehtud mõõtmine; tulemus sõltub seadmest ja
+        käituskeskkonnast. Alloleva nupuga saab teha uue mõõtmise brauseris.
       </p>
       <button
         className="primary benchmark-button"
